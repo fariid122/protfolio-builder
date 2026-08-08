@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Portfolio {
+  id          Int          @id @default(autoincrement())
+  name        String
+  headline    String       @default("Full-Stack Developer")
+  bio         String       @default("")
+  email       String       @default("")
+  location    String       @default("")
+  avatarUrl   String       @default("")
+  skills      Skill[]
+  projects    Project[]
+  experiences Experience[]
+  education   Education[]
+  socials     Social[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Skill {
+  id          Int       @id @default(autoincrement())
+  name        String
+  portfolioId Int
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String    @default("")
+  url         String    @default("")
+  github      String    @default("")
+  portfolioId Int
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model Experience {
+  id          Int       @id @default(autoincrement())
+  company     String
+  role        String
+  startDate   String    @default("")
+  endDate     String    @default("")
+  description String    @default("")
+  portfolioId Int
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model Education {
+  id          Int       @id @default(autoincrement())
+  school      String
+  degree      String
+  year        String    @default("")
+  portfolioId Int
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
+
+model Social {
+  id          Int       @id @default(autoincrement())
+  platform    String
+  url         String
+  portfolioId Int
+  portfolio   Portfolio @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+}
